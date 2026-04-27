@@ -8,8 +8,11 @@
   box-sizing: border-box;
 }
 .container {
+  height: 100vh;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .btn--container {
@@ -33,9 +36,10 @@
 }
 .btn:hover {
   opacity: 0.7;
+  cursor: pointer;
 }
 .btn--success {
-  background-color: #6fbf35;
+  background-color: #2f8d45;
 }
 .btn--warn {
   background-color: #ffb702;
@@ -44,9 +48,11 @@
   background-color: #ff623c;
 }
 
-.btn--disable {
+.btn--disable,
+.btn--disable:hover {
   opacity: 0.5 !important;
-  cursor: default;
+  cursor: not-allowed;
+  background-color: crimson;
 }
 .btn--sm {
   padding: 8px 32px;
@@ -55,13 +61,75 @@
   padding: 16px 56px;
 }
 
+#toast {
+  position: fixed;
+  top: 32px;
+  right: 32px;
+  z-index: 9999;
+}
+
 .toast {
+  min-width: 400px;
+  max-width: 450px;
+  perspective: 800px;
   display: flex;
   align-items: center;
   padding: 20px 0;
+  margin-bottom: 20px;
   border-left: 4px solid;
   border-radius: 2px;
   box-shadow: 0 5px 8px rgba(0, 0, 0, 0.08);
+  transition: all linear 0.1s;
+}
+@keyframes slideToLeft {
+  from {
+    transform: translateX(calc(100% + 32px));
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  /* 5% {
+    transform: rotate(45deg);
+  }
+  10% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(40deg);
+  }
+  20% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(30deg);
+  }
+  30% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(20deg);
+  }
+  40% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotateY(180deg) scale3d(1.2, 1.2, 2);
+  } */
+}
+@keyframes autoFadeOut {
+  to {
+    transform: translateX(calc(100% + 32px));
+    opacity: 0;
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    transform: translateX(calc(100% + 32px));
+    opacity: 0;
+  }
 }
 .toast__icon {
   font-size: 24px;
@@ -71,6 +139,7 @@
   padding: 0 16px;
 }
 .toast__body {
+  flex-grow: 1;
 }
 .toast__body__title {
   font-size: 16px;
@@ -99,6 +168,40 @@
 .toast--warn {
   color: #febf23;
 }
-.toast--error{
-    color: #ff623c;
+.toast--error {
+  color: #ff623c;
+}
+
+.card {
+  width: 250px;
+  height: 150px;
+  perspective: 1000px;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: 0.8s;
+}
+
+.card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #000;
+}
+
+.card-back {
+  transform: rotateY(180deg);
 }
